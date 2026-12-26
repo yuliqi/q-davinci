@@ -1,53 +1,29 @@
 # q-davinci
 
-达芬奇 AI 自动剪辑 Skill。支持多平台投稿交付，以真实素材和口播驱动创意，优先本地 DaVinci Resolve MCP / 原生 AI，支持 Paseo 多 Agent 协作。可在启动时切换平台或选择单独制作环节。
+用 DaVinci Resolve 把真实素材剪成有自己风格的作品。模型根据观众、口播和画面选择切入点与节奏，也可以接手已有工程，只改你指定的部分。
 
-## 安装
+## 安装或更新
 
-### 方式一：通过 Paseo 对话安装（推荐）
+把下面这段[提示词](README-install.txt)发给能管理本机技能的助手。
 
-选择运行 DaVinci Resolve 的主机，打开具有终端执行权限的 Agent 会话，直接发送：
-
-> 帮我全局安装或更新 Skill：https://github.com/yuliqi/q-davinci
-
-Agent 应实际执行安装或更新，并检查安装结果。主机需能够访问 GitHub 和 npm。安装后建议新建会话，以重新加载技能列表。
-
-### 方式二：通过 Skills CLI 安装
-
-```bash
-npx skills add yuliqi/q-davinci -g
+```text
+请按当前环境支持的方式，为当前用户全局安装或更新 q-davinci Skill。优先使用我提供的技能包，否则从 https://github.com/yuliqi/q-davinci 获取。保留本地修改，检查能否识别该技能并读取 SKILL.md 及其引用文件，告诉我安装位置和生效方式。
 ```
 
-仅安装到 Codex：
-
-```bash
-npx skills add yuliqi/q-davinci -a codex -g -y
-```
-
-手动安装及检查方法见 [README-install.txt](README-install.txt)。
+这是指令型 Skill。实际剪辑需要能访问素材并控制达芬奇的环境。需要 AI 时优先使用当前 Resolve MCP 可调用的原生 AI。技能包不含 Resolve、MCP 服务或编解码器。
 
 ## 使用
 
-在 Paseo 中打开视频项目目录，新建 Agent 会话，直接发送：
+在视频项目目录里，用自然语言说明这次想做到哪一步。
 
-> 使用 $q-davinci 制作当前项目的视频。
+- **完整制作**　使用 q-davinci 把这组素材剪成一期视频，保留我的说话风格。选题和节奏你来定，做好成片和投稿资料。
+- **局部修改**　用 q-davinci 把 02:15 的补录音量调到和前后自然衔接，在达芬奇里回放这段。
+- **补封面**　用 q-davinci 沿用原封面的设计，补一张 3:4 竖版。
+- **定稿**　用 q-davinci 导出最新成片，复用仍然有效的投稿资料。
 
-如需先确认本期需求：
+## 交付
 
-> 使用 $q-davinci，先通过问答了解本期需求，再自主完成视频制作。
+**审核阶段只在达芬奇里预览，不导出任何文件。** 修改后回看改动和前后衔接，定稿前通看全片。正式交付只更新需要的文件。
 
-也可以指定发布平台、参考资料、特殊要求，或仅执行某个制作环节。视频主题、创意、结构和时长默认根据真实口播及素材自主决定。
-
-## 更新
-
-在 Paseo 对话中发送：
-
-> 帮我全局安装或更新 Skill：https://github.com/yuliqi/q-davinci
-
-更新后建议新建会话。不需要重新部署达芬奇 MCP 或 Paseo。
-
-## 交付规范
-
-默认 HEVC 视频分辨率、目标平均视频码率分别取本期有效原片的最高值；不固定码率档位。通用封面、字幕、章节及多平台投稿规范见 [references/publishing.md](references/publishing.md)。软件的实际可调用能力与投稿限制由 Agent 在运行时验证。
-
-本技能为指令型工作流，不包含 MCP 服务或编解码器。
+- [后期与验收](references/finishing.md)保留主素材的原生分辨率和帧率，直接导出一份 H.265（HEVC）视频，默认使用 MP4 封装和 AAC 音频，不另存无压缩母版。
+- [封面与投稿](references/publishing.md)按原视频像素交付无压缩 TIFF。保留原有封面比例，另加 3:4 竖封面。画幅不同时按原像素裁切并重新排版。
